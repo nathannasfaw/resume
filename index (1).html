@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nathan_Asfaw_Resume | Data Science &amp; Data Engineering</title>
+<meta name="description" content="Nathan Asfaw’s portfolio of data engineering, machine learning and financial technology projects.">
+  <style>
+    :root {
+      --bg: #07111f;
+      --card: rgba(13, 26, 45, 0.92);
+      --text: #eaf2ff;
+      --muted: #9fb2cc;
+      --line: rgba(139, 170, 211, 0.22);
+      --blue: #4da3ff;
+      --cyan: #4ef0d2;
+      --green: #7cf2a1;
+      --orange: #ffb86b;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+      --radius: 26px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(77, 163, 255, 0.18), transparent 28%),
+        radial-gradient(circle at 88% 18%, rgba(78, 240, 210, 0.12), transparent 28%),
+        linear-gradient(180deg, var(--bg), #050a12 75%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .container { width: min(1180px, 92%); margin: 0 auto; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 17, 31, 0.78);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 15px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; }
+    .brand-dot {
+      width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--blue), var(--cyan)); color: #06111f;
+    }
+    .links { display: flex; align-items: center; flex-wrap: wrap; gap: 15px; color: var(--muted); font-weight: 800; font-size: 0.92rem; }
+    .links a:hover { color: var(--cyan); }
+    .available {
+      display: inline-flex; align-items: center; gap: 8px; color: var(--green);
+      background: rgba(124, 242, 161, 0.09); border: 1px solid rgba(124, 242, 161, 0.25);
+      padding: 7px 11px; border-radius: 999px; font-size: 0.85rem; font-weight: 800;
+    }
+    .available::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+
+    .hero { min-height: 86vh; display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 24px; padding: 54px 0 34px; }
+    .terminal-line { color: var(--cyan); margin-bottom: 18px; }
+    .hero h1 { font-size: clamp(3rem, 7vw, 6.3rem); line-height: 0.95; letter-spacing: -0.075em; margin-bottom: 18px; }
+    .headline-code {
+      display: inline-block; color: var(--green); border: 1px solid rgba(124, 242, 161, 0.26);
+      background: rgba(124, 242, 161, 0.08); padding: 10px 14px; border-radius: 14px; margin-bottom: 20px; font-weight: 850;
+    }
+    .hero-copy { color: #c8d7ea; font-size: 1.08rem; max-width: 760px; }
+    .hero-badges, .cta-row, .skill-controls, .tags, .chip-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-badges { margin: 24px 0; }
+    .badge, .chip {
+      border: 1px solid var(--line); background: rgba(255,255,255,0.05); color: #dbeaff;
+      border-radius: 999px; padding: 8px 12px; font-weight: 800; font-size: 0.9rem;
+    }
+    .btn, .filter {
+      border: 1px solid var(--line); background: rgba(255,255,255,0.06); color: var(--text);
+      border-radius: 999px; padding: 10px 15px; font-weight: 900; cursor: pointer; transition: 0.2s ease;
+    }
+    .btn:hover, .filter:hover { transform: translateY(-2px); color: var(--cyan); border-color: rgba(78,240,210,0.5); }
+    .btn-primary, .filter.active { background: linear-gradient(135deg, var(--blue), var(--cyan)); color: #06111f; border: 0; }
+
+    .code-card, .card, .project-card, .timeline-card, .cert-card, .contact-panel {
+      background: linear-gradient(180deg, rgba(16,32,54,0.96), rgba(10,22,39,0.92));
+      border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .code-card { overflow: hidden; }
+    .window-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; font-weight: 800; }
+    .dots { display: flex; gap: 7px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+    .dot:nth-child(2) { background: #ffbd2e; } .dot:nth-child(3) { background: #28c840; }
+    .code-body { padding: 22px; color: #dceaff; font-size: 0.93rem; overflow-x: auto; }
+    .code-body .k { color: var(--blue); } .code-body .s { color: var(--green); } .code-body .n { color: var(--orange); } .code-body .c { color: #7e91aa; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+    .stat { padding: 15px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,0.04); }
+    .stat strong { display: block; color: var(--cyan); font-size: 1.35rem; }
+    .stat span { color: var(--muted); font-size: 0.84rem; font-weight: 800; }
+
+    section { padding: 54px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 22px; margin-bottom: 24px; }
+    .section-kicker { color: var(--cyan); margin-bottom: 8px; font-weight: 900; }
+    .section-title { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.05; letter-spacing: -0.055em; margin-bottom: 12px; }
+    .section-copy { color: var(--muted); max-width: 720px; font-size: 1.03rem; }
+
+    .about-grid, .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card, .cert-card, .contact-panel { padding: 24px; }
+    .icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .card h3, .cert-card h3 { font-size: 1.22rem; margin-bottom: 8px; }
+    .card p, .cert-card p, .project-card p { color: var(--muted); }
+
+    .skills-shell { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 18px; }
+    .proficiency, .skill-panel { padding: 24px; }
+    .bar-row { margin: 18px 0; }
+    .bar-label { display: flex; justify-content: space-between; color: #dbeaff; font-weight: 850; margin-bottom: 8px; }
+    .bar { height: 10px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+    .bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+    .search { width: 100%; margin-bottom: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 15px; background: rgba(255,255,255,0.05); color: var(--text); outline: none; }
+    .chip.hidden, .project-card.hidden { display: none; }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project-card { padding: 24px; transition: transform 0.2s ease; }
+    .project-card:hover, .timeline-card:hover { transform: translateY(-5px); }
+    .project-index { color: var(--cyan); font-weight: 950; margin-bottom: 14px; }
+    .project-card h3 { font-size: 1.32rem; margin-bottom: 10px; }
+    .tags { margin-top: 16px; }
+    .tags span { color: var(--green); background: rgba(124,242,161,0.08); border: 1px solid rgba(124,242,161,0.22); border-radius: 999px; padding: 6px 9px; font-weight: 850; font-size: 0.82rem; }
+
+    .timeline { display: grid; gap: 16px; }
+    .timeline-card { padding: 24px; cursor: pointer; transition: transform 0.2s ease; }
+    .timeline-top { display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; }
+    .timeline-card h3 { font-size: 1.28rem; margin-bottom: 5px; }
+    .company, .timeline-summary { color: var(--muted); font-weight: 750; }
+    .date { color: var(--cyan); font-weight: 950; white-space: nowrap; }
+    .timeline-summary { margin-top: 12px; }
+    .details { display: none; margin-top: 16px; border-top: 1px solid var(--line); padding-top: 16px; }
+    .details.open { display: block; animation: fadeIn .25s ease; }
+    .details-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; list-style: none; }
+    .details-grid li { padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,0.04); color: var(--muted); }
+    .details-grid strong { color: var(--text); }
+
+    .cert-provider { color: var(--cyan); font-weight: 950; margin-bottom: 9px; }
+    .verified { display: inline-flex; margin-top: 14px; color: var(--green); font-weight: 900; }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .contact-row { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding: 14px 0; color: var(--muted); }
+    .contact-row strong { color: var(--text); }
+    .qr-card { text-align: center; }
+    .qr { width: 170px; height: 170px; margin: 20px auto; border-radius: 22px; background: repeating-linear-gradient(45deg, #fff 0 8px, #06111f 8px 16px); border: 12px solid #ffffff; opacity: 0.9; }
+
+    .copy-alert { position: fixed; right: 18px; bottom: 18px; background: linear-gradient(135deg, var(--blue), var(--cyan)); color: #06111f; padding: 12px 16px; border-radius: 16px; display: none; font-weight: 950; z-index: 99; }
+    footer { border-top: 1px solid var(--line); padding: 30px 0; color: var(--muted); text-align: center; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 950px) {
+      .hero, .skills-shell, .projects-grid, .about-grid, .cert-grid, .contact-grid, .details-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .nav-inner, .section-head, .timeline-top { align-items: flex-start; flex-direction: column; }
+      .links { gap: 10px; }
+    }
+
+section{scroll-margin-top:52px}.hero>*{min-width:0}.hero{min-height:min(79vh,730px)}.stat{padding:12px 8px;text-align:center}.stats{gap:7px}.stat span{font-size:12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}.code-body{font-size:clamp(12px,1.08vw,15px)}
+.chip-grid{margin-top:18px}.skills-shell{grid-template-columns:1fr}.cert-grid{grid-template-columns:1fr 1fr}
+summary{list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'+ Show details';display:block;margin-top:12px;color:var(--cyan);font: bold 14px monospace}details[open] summary:after{content:'− Hide details'}
+.contact-row a{color:var(--cyan);overflow-wrap:anywhere}.contact-row a:hover{text-decoration:underline}
+:focus-visible,.search:focus{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:950px){.cert-grid{grid-template-columns:1fr}.nav-inner{gap:9px;padding:10px 0}.links{font-size:13px}.hero{padding-top:35px}.available{display:none}section{scroll-margin-top:100px;padding:32px 0}.code-body{padding:16px;font-size:clamp(11px,3.3vw,15px)}.stats{grid-template-columns:repeat(4,1fr)}.terminal-line,.headline-code{font-size:13px}.btn,.badge{padding:8px 10px;font-size:13px}.contact-row{flex-wrap:wrap}.links{gap:8px}.hero h1{font-size:clamp(40px,11.9vw,74px)}}
+@media(max-width:490px){.stats{grid-template-columns:repeat(2,1fr)}.links a[href="#about"]{display:none}.links{font-size:12px}.contact-panel{padding:16px}}
+@media print{*{background:white!important;color:black!important;box-shadow:none!important;transform:none!important}nav,.cta-row,.skill-controls,.search,.code-card:not(.skill-panel),.hero-badges,.terminal-line,summary:after,.copy-alert,footer,#about{display:none!important}.hero,section{min-height:0;display:block;padding:7px 0}.container{width:100%}.hero h1{font-size:28pt;margin:0}.section-title{font-size:17pt}.section-kicker{display:none}.section-head{margin:0}.headline-code,.chip,.tags span{padding:1px 4px;margin:0}.project-card,.timeline-card,.cert-card,.contact-panel,.skill-panel,.details-grid li{padding:7px;break-inside:avoid}.project-card.hidden{display:block}.chip.hidden{display:inline}.contact-row{padding:2px}.hero-copy,body,.timeline-card h3,.project-card h3,.cert-card h3{font-size:10pt}.skills-shell,.timeline{display:block}.projects-grid,.cert-grid,.details-grid,.contact-grid{grid-template-columns:1fr 1fr;gap:6px}}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand mono" href="#top"><span class="brand-dot">NA</span> nathan.asfaw()</a>
+      <div class="links mono">
+        <span class="available">UGA ’27</span>
+        <a href="#about">about</a><a href="#skills">skills</a><a href="#projects">projects</a><a href="#experience">experience</a><a href="#education">education</a><a href="#contact">contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div>
+        <div class="terminal-line mono">nathan@uga:~/resume$ cat profile.md</div>
+        <h1>Nathan Asfaw</h1>
+        <div class="headline-code mono">Data Science &amp; Data Engineering</div>
+        <p class="hero-copy">I build data pipelines and machine learning tools. At Coca-Cola, I automated 115 checks on sustainability reports, cutting manual follow-up by about 90%.</p>
+        <div class="hero-badges">
+          <span class="badge">Azure Databricks</span><span class="badge">PySpark</span><span class="badge">Python</span><span class="badge">SQL</span><span class="badge">TensorFlow</span><span class="badge">Azure OpenAI</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects">explore_work()</a>
+          <a class="btn" href="#contact">contact()</a>
+          <button class="btn" onclick="window.print()">print()</button>
+        </div>
+      </div>
+
+      <aside class="code-card">
+        <div class="window-top mono"><span>nathan.py</span><span class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
+        <div class="code-body mono">
+<pre><span class="k">class</span> <span class="n">DataScientist</span>:
+    name = <span class="s">"Nathan Asfaw"</span>
+    school = <span class="s">"University of Georgia"</span>
+    major = <span class="s">"Computer Science"</span>
+    graduation = <span class="s">"May 2027"</span>
+    focus = [<span class="s">"Data Engineering"</span>, <span class="s">"AI"</span>]</pre>
+<div class="stats"><div class="stat"><strong>115</strong><span>Checks</span></div><div class="stat"><strong>74</strong><span>Files</span></div><div class="stat"><strong>42K+</strong><span>Runs</span></div><div class="stat"><strong>10K+</strong><span>Companies</span></div></div></div></aside></section><section id="about"><div class="section-head"><div><div class="section-kicker mono">About</div><h2 class="section-title">What I Do</h2></div></div><div class="about-grid"><div class="card"><div class="icon mono" style="color:var(--cyan)">⇄</div><h3>Data Engineering</h3><p>I build Azure Data Factory pipelines and use PySpark to standardize records and flag missing values.</p></div><div class="card"><div class="icon mono" style="color:var(--cyan)">∿</div><h3>Machine Learning</h3><p>I use historical data to forecast trends, from weekly running mileage to personalized training plans.</p></div><div class="card"><div class="icon mono" style="color:var(--cyan)">⌕</div><h3>Financial Analytics</h3><p>I study how AI agents make payment decisions and build tools that trace financial answers to SEC filings.</p></div></div></section><section id="skills"><div class="section-head"><div><div class="section-kicker mono">Skills</div><h2 class="section-title">Tech Stack</h2></div></div><div class="code-card skill-panel"><input class="search mono" aria-label="Search skills" type="search" placeholder="search skills..." id="skillSearch" oninput="filterSkills()"><div class="skill-controls mono"><button class="filter active" onclick="setSkillFilter('All',this)">All</button><button class="filter " onclick="setSkillFilter('Cloud',this)">Cloud</button><button class="filter " onclick="setSkillFilter('Engineering',this)">Engineering</button><button class="filter " onclick="setSkillFilter('AI',this)">AI</button><button class="filter " onclick="setSkillFilter('Analytics',this)">Analytics</button></div><div class="chip-grid"><span class="chip" data-category="Cloud">Azure Databricks</span><span class="chip" data-category="Cloud">Azure Data Factory (ADF)</span><span class="chip" data-category="Cloud">AWS Lambda</span><span class="chip" data-category="Cloud">Amazon Web Services</span><span class="chip" data-category="Engineering">Python</span><span class="chip" data-category="Engineering">PySpark</span><span class="chip" data-category="Engineering">SQL</span><span class="chip" data-category="Engineering">Spark</span><span class="chip" data-category="Engineering">SQL Server</span><span class="chip" data-category="Engineering">Informatica PowerCenter</span><span class="chip" data-category="Engineering">ETL / ELT</span><span class="chip" data-category="Engineering">Git</span><span class="chip" data-category="Engineering">Java</span><span class="chip" data-category="Engineering">C</span><span class="chip" data-category="Engineering">C++</span><span class="chip" data-category="Engineering">PowerShell</span><span class="chip" data-category="AI">Azure OpenAI</span><span class="chip" data-category="AI">Azure ML</span><span class="chip" data-category="AI">Amazon Bedrock</span><span class="chip" data-category="AI">TensorFlow</span><span class="chip" data-category="AI">scikit-learn</span><span class="chip" data-category="AI">LangChain</span><span class="chip" data-category="Analytics">R</span><span class="chip" data-category="Analytics">Tableau</span><span class="chip" data-category="Analytics">Power BI</span><span class="chip" data-category="Analytics">SSRS</span><span class="chip" data-category="Analytics">Streamlit</span></div><p id="empty" hidden>No matching skills. Try another search or choose All.</p></div></section><section id="projects"><div class="section-head"><div><div class="section-kicker mono">Projects</div><h2 class="section-title">Selected Work</h2></div><div class="skill-controls mono"><button class="filter active" onclick="filterProjects('All',this)">All</button><button class="filter " onclick="filterProjects('Pipelines',this)">Pipelines</button><button class="filter " onclick="filterProjects('AI',this)">AI</button><button class="filter " onclick="filterProjects('Forecasting',this)">Forecasting</button></div></div><div class="projects-grid"><article class="project-card" data-project="Pipelines AI"><div class="project-index mono">01</div><h3>Sustainability Audit Automation</h3><p>Automated 115 checks across seven Coca-Cola reporting packets. A dashboard tracked missing documents and calculation errors across 74 files.</p><div class="tags"><span>Azure Data Factory</span><span>PySpark</span><span>Azure OpenAI</span></div></article><article class="project-card" data-project="Pipelines AI"><div class="project-index mono">02</div><h3>Payment Agent Prototype</h3><p>Compared decisions from an AI payment agent across simulated scenarios for a Federal Reserve Bank of Atlanta capstone.</p><div class="tags"><span>Databricks</span><span>Python</span><span>PySpark</span></div></article><article class="project-card" data-project="AI Pipelines"><div class="project-index mono">03</div><h3>SEC Filing Analysis</h3><p>Built a retrieval system that draws on SEC 10-K and 10-Q filings for more than 10,000 companies and links answers to source documents.</p><div class="tags"><span>Python</span><span>AWS Lambda</span><span>Amazon Bedrock</span></div></article><article class="project-card" data-project="AI Forecasting"><div class="project-index mono">04</div><h3>Virtual Running Coach</h3><p>Used over 42,000 running records to train an LSTM model that forecasts mileage. The app turns forecasts into individual training plans.</p><div class="tags"><span>TensorFlow</span><span>Streamlit</span><span>scikit-learn</span></div></article></div></section><section id="experience"><div class="section-head"><div><div class="section-kicker mono">Experience</div><h2 class="section-title">Career Timeline</h2></div></div><div class="timeline"><details class="timeline-card"><summary><div class="timeline-top"><div><h3>Junior Data Scientist</h3><div class="company">The Coca-Cola Company</div></div><div class="date mono">Feb 2026 → Present</div></div><p class="timeline-summary">Automated sustainability reporting checks and developed a conversational tool for financial analysis.</p></summary><ul class="details-grid" style="margin-top:16px"><li>Built Azure Data Factory pipelines to ingest sustainability data into Databricks.</li><li>Standardized fields and flagged missing values in PySpark notebooks.</li><li>Reduced manual follow-up by about 90% using Python and Azure OpenAI.</li><li>Connected a finance agent to five or more tools via MCP and tested its responses and tool choices in 12 scenarios.</li></ul></details><details class="timeline-card"><summary><div class="timeline-top"><div><h3>FinTech Consulting Intern</h3><div class="company">Federal Reserve Bank of Atlanta</div></div><div class="date mono">Nov 2025 → Feb 2026</div></div><p class="timeline-summary">Evaluated autonomous payments and compliance risks in a Terry College of Business capstone.</p></summary><ul class="details-grid" style="margin-top:16px"><li>Loaded payment scenarios into Databricks and compared outcomes using PySpark DataFrames.</li><li>Demonstrated the AI prototype and presented findings and policy recommendations to Federal Reserve stakeholders.</li></ul></details></div></section><section id="education"><div class="section-head"><div><div class="section-kicker mono">Education</div><h2 class="section-title">Education &amp; Leadership</h2></div></div><div class="cert-grid"><article class="cert-card"><div class="cert-provider">University of Georgia · May 2027 (expected)</div><h3>B.S. in Computer Science</h3><p>Applied Data Science certificate and FinTech coursework. GPA 3.59/4.00. Management Leadership for Tomorrow Career Prep Fellow.</p></article><article class="cert-card"><div class="cert-provider">University of Oxford · Jun – Aug 2025</div><h3>AI and Computing Ethics</h3><p>Studied abroad and built a computer vision model to examine bus occupancy and wheelchair accessibility on UGA campus buses.</p></article><article class="cert-card"><div class="cert-provider">Terry FinTech Society</div><h3>President</h3><p>Led weekly discussions for 150 members and hosted 10+ industry speakers, including guests from BlackRock and JPMorgan.</p></article><article class="cert-card"><div class="cert-provider">Nest Run Club</div><h3>Co-Founder</h3><p>Grew the club to about 400 members in three weeks and negotiated over $3,000 in member benefits with 12+ businesses.</p></article></div></section><section id="contact"><div class="section-head"><div><div class="section-kicker mono">Contact</div><h2 class="section-title">Let’s connect.</h2></div></div><div class="contact-grid"><div class="contact-panel"><div class="contact-row"><strong>Email</strong><a href="mailto:nathanrasfaw@gmail.com" target="_blank" rel="noopener">nathanrasfaw@gmail.com</a></div><div class="contact-row"><strong>Phone</strong><a href="tel:+16784147923" target="_blank" rel="noopener">(678) 414-7923</a></div></div><div class="contact-panel"><div class="contact-row"><strong>LinkedIn</strong><a href="https://www.linkedin.com/in/nathan-asfaw/" target="_blank" rel="noopener">in/nathan-asfaw ↗</a></div><div class="contact-row"><strong>GitHub</strong><a href="https://github.com/nathannasfaw" target="_blank" rel="noopener">nathannasfaw ↗</a></div></div></div></section></main><footer>© 2026 Nathan Asfaw · Data Science &amp; Data Engineering</footer>
+  <script>
+    let activeSkillFilter = 'All';
+    function toggleDetails(id) { document.getElementById(id).classList.toggle('open'); }
+    function setSkillFilter(category, button) {
+      activeSkillFilter = category;
+      document.querySelectorAll('#skills .filter').forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+      filterSkills();
+    }
+    function filterSkills() {
+      const search = document.getElementById('skillSearch').value.toLowerCase();
+      document.querySelectorAll('.chip').forEach(chip => {
+        const matchCategory = activeSkillFilter === 'All' || chip.dataset.category === activeSkillFilter;
+        const matchSearch = chip.textContent.toLowerCase().includes(search);
+        chip.classList.toggle('hidden', !(matchCategory && matchSearch));
+      });
+      document.getElementById('empty').hidden=!!document.querySelector('.chip:not(.hidden)');
+    }
+    function filterProjects(category, button) {
+      document.querySelectorAll('#projects .filter').forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+      document.querySelectorAll('.project-card').forEach(card => {
+        card.classList.toggle('hidden', !(category === 'All' || card.dataset.project.includes(category)));
+      });
+    }
+
+let prior=[];
+window.onbeforeprint=()=>{prior=[...document.querySelectorAll('details:not([open])')];prior.forEach(d=>d.open=true)};
+window.onafterprint=()=>prior.forEach(d=>d.open=false);
+</script></body></html>
